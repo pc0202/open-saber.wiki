@@ -1,5 +1,8 @@
-Search Api supports for numeric operators added.
-Numeric operators extended supports are: **gte, gt, lte, lt**
+Native search supports for numeric and string operators.
+gte(">="), lte("<="), contains("contains"),
+    gt(">"), lt("<"), eq("="), neq("!="),
+    between("range"), or("or"),
+Numeric operators extended supports are: ** eq("="), neq("!="), gte(">="), lte("<="), gt(">"), lt("<"), between("range"), or("or") **
 NOTE: default is eq (=)
 Below request payload change:
 ```
