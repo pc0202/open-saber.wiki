@@ -1,12 +1,28 @@
 ## Native search supports for numeric and string operators.
+### Operators 
 
-### Numeric operators extended supports are:
- 
-**eq("="), neq("!="),gte(">="), lte("<="), gt(">"), lt("<"), between("range"), or("or") **
+String fields 
+* contains - String match, contains
+* startsWith - String match, starts with
+* endsWith - String match, ends with
+* notContains - negate of contains 
+* notStartsWith- negate of startsWith 
+* notEndsWith- negate of endsWith 
 
-NOTE: default is **eq(=)**
+Also, provided **limit & offset** with request. limit/offset parameter are optional.
+Here, **offset** is the start point (a number) and **limit** is the number of record return is present
 
-Below request payload change:
+Number/Object fields
+* Default - eq / = - equals
+* neq / != - not equals
+* >= / gte - Greater than or equals
+* > / gt- Greater than
+* <= / lte - Less than or equals
+* < / lt- Less than
+* between / range  - values between [min, max] and = min value
+* or - values belongs to [val 1....val n]
+
+Sample request payload change:
 ```
 {
   "request": {
@@ -18,7 +34,7 @@ Below request payload change:
 }
 ```
 
-Numeric operator for range ( between )
+Sample payload for numeric operator for range ( between )
 ```
 {
   "request": {
@@ -30,11 +46,6 @@ Numeric operator for range ( between )
 ``` 
 **For ranges:** if array [] is empty OR if array[1] contains single element OR  if array[2,1] descending order; Empty result returned.
 if array elements size not 2 ; Exception raised 
-
-### String operators extended supports are:
-**contains, startsWith, endsWith, notContains, notstartsWith, notEndsWith**
-**or** operator : for querying multiple values enumerated
-Also, provided **limit & offset** with request. limit/offset parameter are optional.
 
 Sample request payload changes:
 ```
