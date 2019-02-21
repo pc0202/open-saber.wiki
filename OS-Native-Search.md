@@ -1,8 +1,8 @@
 Native search supports for numeric and string operators.
 
-Numeric operators extended supports are:
+### Numeric operators extended supports are:
  
-eq("="), neq("!="),
+**eq("="), neq("!="),**
 gte(">="), lte("<="), gt(">"), lt("<"), 
 between("range"), or("or") 
 NOTE: default is **eq(=)**
