@@ -2,9 +2,7 @@
 
 ### Numeric operators extended supports are:
  
-**eq("="), neq("!="),**
-**gte(">="), lte("<="), gt(">"), lt("<"), **
-**between("range"), or("or") **
+**eq("="), neq("!="),gte(">="), lte("<="), gt(">"), lt("<"), between("range"), or("or") **
 
 NOTE: default is **eq(=)**
 
