@@ -111,8 +111,11 @@ if array elements size not 2 ; Exception raised
     "msgid": ""
   },
   "request": {
-      "limit":10,
-       "offset":2
+    "Teacher": {
+        // possibly could have some filter too as above samples  
+    },
+    "limit":1,
+    "offset":0
   }
 }  
 ```
