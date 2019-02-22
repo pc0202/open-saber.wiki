@@ -40,7 +40,7 @@ Number/Object fields
   "request": {
     "root": {
       "field 1": { "operator 1": value 1 },
-      "field 2": { "oprator 2": value 2 }
+      "field 2": { "operator 2": value 2 }
     }
   }
 }
@@ -96,9 +96,10 @@ if array elements size not 2 ; Exception raised
   }
 }  
 ```
-> **Sample 4 - search request payload to find 10 nodes from index 2**
+> **Sample 4 - search to find n nodes from given offset**
 * offset is the start point (a number), default value(0) configurable
 * limit is the number of record return is present, default value(100) configurable 
+* Example: Find 10 Teacher nodes index from 2 
 
 ```
 {
