@@ -22,13 +22,10 @@ Number/Object fields
 * between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-[Sample request payload with description below: ](Sample request payload with description below: )
-
-rootType: @type value (Example:Teacher)
-
-field: property to filter (Example: SerialNum, teacherName) 
-
-operator: one of above string or numeric operator (Example: eq, gt)
+### Sample request payload with description below: 
+* rootType: @type value (Example:Teacher)
+* field: property to filter (Example: SerialNum, teacherName) 
+* operator: one of above string or numeric operator (Example: eq, gt)
 ```
 {
   "id": "open-saber.registry.search",
@@ -48,15 +45,11 @@ operator: one of above string or numeric operator (Example: eq, gt)
 }
 ```
 
-Sample payload for range(between) operator with description below
-
-root: @type value (Example:Teacher)
-
-operator: between or range
-
-Value: [minVal ,maxVal]
-
-field: property to filter (Example: SerialNum) 
+Sample payload for range(between) operator with description below:
+* root: @type value (Example:Teacher)
+* operator: between or range
+* Value: [minVal ,maxVal] (Example: [1,3])
+* field: property to filter (Example: SerialNum) 
 ```
 {
   "id": "open-saber.registry.search",
@@ -77,16 +70,31 @@ field: property to filter (Example: SerialNum)
 **For ranges:** if array [] is empty OR if array[1] contains single element OR  if array[2,1] descending order; Empty result returned.
 if array elements size not 2 ; Exception raised 
 
-Sample search request payload for a property  with operator and value
-root: @type value (Example:Teacher)
+Sample search request payload for a property  with operator and value:
+* root: @type value (Example:Teacher)
+* operator: or
+* value: [val 1, val 2,..., val n ]
 
-operator: or
-
-value: [val 1, val 2,..., val n ]
-
-**offset** is the start point (a number) 
-
-**limit** is the number of record return is present
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  }
+"request": {
+    "root": {
+      "field": {"operator": value },
+    },
+  },
+}  
+```
+Sample search request payload for a property  with operator and value:
+* offset is the start point (a number) 
+* limit is the number of record return is present
 ```
 {
   "id": "open-saber.registry.search",
