@@ -22,7 +22,8 @@ Number/Object fields
 * between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-Sample request payload: 
+Sample request payload with description below: 
+
 rootType: @type value (Example:Teacher)
 
 field: property to filter (Example: SerialNum, teacherName) 
@@ -47,7 +48,8 @@ operator: one of above string or numeric operator (Example: eq, gt)
 }
 ```
 
-Sample payload for numeric operator for range ( between )
+Sample payload for range(between) operator with description below
+
 root: @type value (Example:Teacher)
 
 operator: between or range
