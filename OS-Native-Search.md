@@ -24,7 +24,9 @@ Number/Object fields
 
 Sample request payload: 
 rootType: @type value (Example:Teacher)
+
 field: property to filter (Example: SerialNum, teacherName) 
+
 operator: one of above string or numeric operator (Example: eq, gt)
 ```
 {
@@ -47,7 +49,9 @@ operator: one of above string or numeric operator (Example: eq, gt)
 
 Sample payload for numeric operator for range ( between )
 root: @type value (Example:Teacher)
+
 operator: between or range
+
 Value: [minVal ,maxVal]
 
 field: property to filter (Example: SerialNum) 
@@ -73,9 +77,13 @@ if array elements size not 2 ; Exception raised
 
 Sample search request payload for a property  with operator and value
 root: @type value (Example:Teacher)
+
 operator: or
+
 value: [val 1, val 2,..., val n ]
+
 **offset** is the start point (a number) 
+
 **limit** is the number of record return is present
 ```
 {
