@@ -15,10 +15,10 @@ Here, **offset** is the start point (a number) and **limit** is the number of re
 Number/Object fields
 * Default - eq / = - equals
 * neq / != - not equals
-* >= / gte - Greater than or equals
-* > / gt- Greater than
-* <= / lte - Less than or equals
-* < / lt- Less than
+* gte / >=  - Greater than or equals
+* gt / > - Greater than
+* lte / <= - Less than or equals
+* lt / < - Less than
 * between / range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
