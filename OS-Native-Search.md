@@ -13,33 +13,57 @@ Also, provided **limit & offset** with request. limit/offset parameter are optio
 Here, **offset** is the start point (a number) and **limit** is the number of record return is present
 
 Number/Object fields
-* Default - eq / = - equals
-* neq / != - not equals
-* gte / >=  - Greater than or equals
-* gt / > - Greater than
-* lte / <= - Less than or equals
-* lt / < - Less than
-* between / range  - values between [min, max] and = min value
+* Default - eq or = - equals
+* neq or != - not equals
+* gte or >=  - Greater than or equals
+* gt or > - Greater than
+* lte or <= - Less than or equals
+* lt or < - Less than
+* between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-Sample request payload change:
+Sample request payload: 
+rootType: @type value (Example:Teacher)
+field: property to filter (Example: SerialNum, teacherName) 
+operator: one of above string or numeric operator (Example: eq, gt)
 ```
 {
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
   "request": {
-    "Teacher": {
-      "serialNum": { "gt": 1 },
-      "gender": { "eq": "GenderTypeCode-MALE" }
+    "root": {
+      "field 1": { "operator 1": value 1 },
+      "field 2": { "oprator 2": value 2 }
     }
   }
 }
 ```
 
 Sample payload for numeric operator for range ( between )
+root: @type value (Example:Teacher)
+operator: between or range
+Value: [minVal ,maxVal]
+
+field: property to filter (Example: SerialNum) 
 ```
 {
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
   "request": {
-    "Teacher": {
-      "serialNum": {"between":[1,3]}
+    "root": {
+      "field ": {"operator": value}
     }
   }
 }
@@ -47,16 +71,29 @@ Sample payload for numeric operator for range ( between )
 **For ranges:** if array [] is empty OR if array[1] contains single element OR  if array[2,1] descending order; Empty result returned.
 if array elements size not 2 ; Exception raised 
 
-Sample request payload changes:
+Sample search request payload for a property  with operator and value
+root: @type value (Example:Teacher)
+operator: or
+value: [val 1, val 2,..., val n ]
+**offset** is the start point (a number) 
+**limit** is the number of record return is present
 ```
-{"request": {
-    "Teacher": {
-      "teacherName": {"or": ["name1","name 2"] },
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  }
+"request": {
+    "root": {
+      "field": {"operator": value },
     },
   },
-       "limit":10,
-       "offset":2
+   "limit":10,
+   "offset":2
 
 }  
 ```
-Here, **offset** is the start point (a number) and **limit** is the number of record return is present
