@@ -22,7 +22,7 @@ Number/Object fields
 * between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-> Sample request payload with multiple operators below: 
+> **Sample request payload with multiple operators below:** 
 * rootType: @type value (Example:Teacher)
 * field: property to filter (Example: SerialNum, teacherName) 
 * operator: one of above string or numeric operator (Example: eq, gt)
