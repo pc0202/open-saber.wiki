@@ -22,7 +22,7 @@ Number/Object fields
 * between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-> Sample request payload with description below: 
+> Sample request payload with multiple operators below: 
 * rootType: @type value (Example:Teacher)
 * field: property to filter (Example: SerialNum, teacherName) 
 * operator: one of above string or numeric operator (Example: eq, gt)
@@ -45,7 +45,7 @@ Number/Object fields
 }
 ```
 
-> Sample payload for range(between) operator with description below:
+> Sample payload for range(between) operator below:
 * root: @type value (Example:Teacher)
 * operator: between or range
 * Value: [minVal ,maxVal] (Example: [1,3])
@@ -70,7 +70,8 @@ Number/Object fields
 > NOTE: **For ranges:** if array [] is empty OR if array[1] contains single element OR  if array[2,1] descending order; Empty result returned.
 if array elements size not 2 ; Exception raised 
 
-> Sample search request payload for a property  with **or** operator and value:
+
+> Sample search request payload for a property  with **or** operator below:
 * root: @type value (Example:Teacher)
 * operator: or
 * value: [val 1, val 2,..., val n ]
@@ -92,7 +93,7 @@ if array elements size not 2 ; Exception raised
   },
 }  
 ```
-> Sample search request payload for a property  with **offset & limit**:
+> Sample search request payload for a property  with **offset & limit** below:
 * offset is the start point (a number) 
 * limit is the number of record return is present
 ```
