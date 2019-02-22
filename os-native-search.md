@@ -97,8 +97,8 @@ if array elements size not 2 ; Exception raised
 }  
 ```
 > **Sample 4 search request payload to find 10 nodes from index 2**
-* offset is the start point (a number) 
-* limit is the number of record return is present
+* offset is the start point (a number), default value(0) configurable
+* limit is the number of record return is present, default value(100) configurable 
 
 ```
 {
