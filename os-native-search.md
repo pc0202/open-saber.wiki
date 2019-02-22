@@ -26,7 +26,7 @@ Number/Object fields
 * root: @type value (Example:Teacher)
 * field: property to filter (Example: SerialNum, teacherName) 
 * operator: one of above string or numeric operator (Example: eq, gt)
-* Example: Find all Teacher with serialnum eq value(1)
+* Example: Find all Teacher with serialnum as 1
 ```
 {
   "id": "open-saber.registry.search",
@@ -46,7 +46,7 @@ Number/Object fields
 }
 ```
 
-> **Sample 2 - search request for range(between) operator below:**
+> **Sample 2 - search for range(between) operator below:**
 * root: @type value (Example:Teacher)
 * operator: between or range
 * Value: [minVal ,maxVal] (Example: [1,3])
@@ -73,11 +73,11 @@ if array elements size not 2 ; Exception raised
 }
 ``` 
 
-> **Sample 3 - search request payload for a property  with **or** operator below:**
+> **Sample 3 - search for a property  with **or** operator below:**
 * root: @type value (Example:Teacher)
 * operator: or
-* value: [val 1, val 2,..., val n ]
-* Example: Find all Teachers with teacherName equals to name1 or name2 or name3
+* value: [val 1, val 2,..., val n ] 
+* Example: Find all Teachers with property teacherName as "Mahir" or "Jash" 
 
 ```
 {
@@ -114,7 +114,7 @@ if array elements size not 2 ; Exception raised
     "Teacher": {
         // possibly could have some filter too as above samples  
     },
-    "limit":1,
+    "limit":10,
     "offset":0
   }
 }  
