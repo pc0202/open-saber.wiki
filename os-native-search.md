@@ -22,11 +22,10 @@ Number/Object fields
 * between or range  - values between [min, max] and = min value
 * or - values belongs to [val 1....val n]
 
-> **Sample 1 - search request with multiple operators** 
-* root: @type value (Example:Teacher)
-* field: property to filter (Example: SerialNum, teacherName) 
-* operator: one of above string or numeric operator (Example: eq, gt)
-* Example: Find all Teacher with serialnum as 1
+> **Search request payload format** 
+* root: @type value 
+* field: property to filter
+* operator: one of above string or numeric operator  as given above.
 ```
 {
   "id": "open-saber.registry.search",
@@ -46,15 +45,7 @@ Number/Object fields
 }
 ```
 
-> **Sample 2 - search for range(between) operator below:**
-* root: @type value (Example:Teacher)
-* operator: between or range
-* Value: [minVal ,maxVal] (Example: [1,3])
-* field: property to filter (Example: SerialNum) 
-* Example: Find all Teachers with property serialNum range [1-2] 
-> NOTE: **For ranges:** if array [] is empty OR if array[1] contains single element OR  if array[2,1] descending order; Empty result returned.
-if array elements size not 2 ; Exception raised 
-
+> **Sample 1 - Find all Teacher with serialnum as 1** 
 ```
 {
   "id": "open-saber.registry.search",
@@ -66,19 +57,32 @@ if array elements size not 2 ; Exception raised
     "msgid": ""
   },
   "request": {
-    "root": {
-      "field ": {"operator": value}
+    "Teacher": {
+      "SerialNum": { "eq": 1 }
+    }
+  }
+}
+```
+> **Sample 2 -Find all Teachers with property serialNum in range [1-2] **
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+    "Teacher": {
+      "serialNum ": {"range": [1,2]}
     }
   }
 }
 ``` 
 
-> **Sample 3 - search for a property  with **or** operator below:**
-* root: @type value (Example:Teacher)
-* operator: or
-* value: [val 1, val 2,..., val n ] 
-* Example: Find all Teachers with property teacherName as "Mahir" or "Jash" 
-
+> **Sample 3 - Find all Teachers with property teacherName as "Mahir" or "Jash" **
 ```
 {
   "id": "open-saber.registry.search",
@@ -90,17 +94,15 @@ if array elements size not 2 ; Exception raised
     "msgid": ""
   }
   "request": {
-    "root": {
-      "field": {"operator": value }
+    "Teacher": {
+      "teacherName ": {"or": ["Mahir", "Jash"] }
     }
   }
 }  
 ```
-> **Sample 4 - search to find n nodes from given offset**
+> **Sample 4 -  Find 10 Teacher nodes index from 2 **
 * offset is the start point (a number), default value(0) configurable
-* limit is the number of record return is present, default value(100) configurable 
-* Example: Find 10 Teacher nodes index from 2 
-
+* limit is the number of record return is present, default value(100) configurable  
 ```
 {
   "id": "open-saber.registry.search",
