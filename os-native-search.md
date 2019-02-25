@@ -63,7 +63,7 @@ Number/Object fields
   }
 }
 ```
-> **Sample 2 -Find all Teachers with property serialNum in range [1-2] **
+> **Sample 2 -Find all Teachers with property serialNum in range [1-2]**
 ```
 {
   "id": "open-saber.registry.search",
@@ -82,7 +82,7 @@ Number/Object fields
 }
 ``` 
 
-> **Sample 3 - Find all Teachers with property teacherName as "Mahir" or "Jash" **
+> **Sample 3 - Find all Teachers with property teacherName as "Mahir" or "Jash"**
 ```
 {
   "id": "open-saber.registry.search",
@@ -100,7 +100,7 @@ Number/Object fields
   }
 }  
 ```
-> **Sample 4 -  Find 10 Teacher nodes index from 2 **
+> **Sample 4 -  Find 10 Teacher nodes index from 2**
 * offset is the start point (a number), default value(0) configurable
 * limit is the number of record return is present, default value(100) configurable  
 ```
